@@ -2,7 +2,7 @@
 
 Drop-in "liquid glass" for any element. One small script, no dependencies, no build step.
 
-Add `data-glass` to an element and it gets a glass panel with real edge refraction, a soft blur, a pointer-following highlight and optional prism-like colour fringing. Your markup is left untouched.
+Add `data-glass` to an element and it gets a glass panel with real edge refraction, a soft blur, and optional extras: a pointer-following highlight and prism-like colour fringing. Your markup is left untouched.
 
 By [Reload Mode](https://reloadmode.com/).
 
@@ -12,8 +12,8 @@ Load the script from jsDelivr, then mark any element:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/gh/maantanas/glass@v1.1.0/glass.min.js"
-  integrity="sha384-mY9+rWkQjOTPfJx3PmTjHp6q53BsUp5fmQ0j7eb2xdGfDBzMtOFaYtsJLATX7RQ7"
+  src="https://cdn.jsdelivr.net/gh/maantanas/glass@v1.2.0/glass.min.js"
+  integrity="sha384-KJugNojaRY4VxS4JFSLi6v+c9jX8rmFwRs7KZvahccZ+sZHuiHeXyhqoLEqlgBgk"
   crossorigin="anonymous"
   defer
 ></script>
@@ -25,7 +25,7 @@ Load the script from jsDelivr, then mark any element:
 
 Give the element a `border-radius` in your CSS; the curved edge follows it.
 
-The `integrity` hash belongs to v1.1.0 only. If you load a different version, use that version's hash, or leave out `integrity` and `crossorigin`.
+The `integrity` hash belongs to v1.2.0 only. If you load a different version, use that version's hash, or leave out `integrity` and `crossorigin`.
 
 ## Presets
 
@@ -46,7 +46,7 @@ All optional. Each one overrides the preset for that element. Sizes accept rem (
 | `data-glass-blur`       | Background blur                                               |
 | `data-glass-saturate`   | Colour boost, e.g. `1.6`                                      |
 | `data-glass-tint`       | Any CSS colour, e.g. `rgba(255,255,255,.1)`                   |
-| `data-glass-shine`      | `0`–`1`, highlight that follows the pointer                   |
+| `data-glass-shine`      | Highlight that follows the pointer. Off unless set (see below) |
 | `data-glass-dispersion` | `0`–`1`, colour fringing at the rim, like a prism (`0` = off) |
 | `data-glass-theme`      | `light`, `dark` or `auto` (see below)                         |
 
@@ -55,6 +55,17 @@ All optional. Each one overrides the preset for that element. Sizes accept rem (
   …
 </div>
 ```
+
+### Pointer shine
+
+The highlight that follows the pointer is off by default. Turn it on per element:
+
+```html
+<div data-glass data-glass-shine>…</div>        <!-- the preset's strength -->
+<div data-glass data-glass-shine="0.4">…</div>  <!-- your own, 0–1 -->
+```
+
+It stays off for visitors who ask for reduced motion.
 
 ### Themes
 
@@ -73,6 +84,7 @@ The theme can go on the element or on any ancestor, so one attribute covers a wh
 | Custom property | Used for                                                     |
 | --------------- | ------------------------------------------------------------ |
 | `--glass-solid` | Background shown when the visitor asks for less transparency |
+| `--glass-sheen` | The light streak across the glass. Any `background-image`, or `none` to turn it off |
 
 The library's own styles have zero specificity (`:where()`), so your CSS always wins.
 
