@@ -12,7 +12,7 @@ Load the script from jsDelivr, then mark any element:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/gh/maantanas/glass@latest/glass.min.js"
+  src="https://cdn.jsdelivr.net/gh/maantanas/glass@v1.1.0/glass.min.js"
   integrity="sha384-mY9+rWkQjOTPfJx3PmTjHp6q53BsUp5fmQ0j7eb2xdGfDBzMtOFaYtsJLATX7RQ7"
   crossorigin="anonymous"
   defer
